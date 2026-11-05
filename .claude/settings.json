@@ -6,15 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
-            "args": [
-              "-I",
-              "-c",
-              "import os, sys, runpy, traceback\np = 'C:\\\\Users\\\\User\\\\source\\\\repos\\\\Tools\\\\skill-gate\\\\skill_gate.py'\nif not os.path.isfile(p):\n    sys.exit(0)\nsys.path.insert(0, os.path.dirname(p))\nsys.argv = [p] + sys.argv[1:]\ntry:\n    runpy.run_path(p, run_name='__main__')\nexcept SystemExit:\n    raise\nexcept BaseException:\n    traceback.print_exc()\n    sys.exit(0)\n",
-              "pre",
-              "--level",
-              "project"
-            ],
+            "command": "\"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python311\\python.exe\" -I -c \"import base64;exec(base64.b64decode('aW1wb3J0IG9zLCBzeXMsIHJ1bnB5LCB0cmFjZWJhY2sKcCA9ICdDOlxcVXNlcnNcXFVzZXJcXHNvdXJjZVxccmVwb3NcXFRvb2xzXFxza2lsbC1nYXRlXFxza2lsbF9nYXRlLnB5JwppZiBub3Qgb3MucGF0aC5pc2ZpbGUocCk6CiAgICBzeXMuZXhpdCgwKQpzeXMucGF0aC5pbnNlcnQoMCwgb3MucGF0aC5kaXJuYW1lKHApKQpzeXMuYXJndiA9IFtwXSArIHN5cy5hcmd2WzE6XQp0cnk6CiAgICBydW5weS5ydW5fcGF0aChwLCBydW5fbmFtZT0nX19tYWluX18nKQpleGNlcHQgU3lzdGVtRXhpdDoKICAgIHJhaXNlCmV4Y2VwdCBCYXNlRXhjZXB0aW9uOgogICAgdHJhY2ViYWNrLnByaW50X2V4YygpCiAgICBzeXMuZXhpdCgwKQo=').decode('utf-8'))\" pre --level project",
             "timeout": 15,
             "statusMessage": "G38 skill gate (project)"
           }
@@ -27,15 +19,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
-            "args": [
-              "-I",
-              "-c",
-              "import os, sys, runpy, traceback\np = 'C:\\\\Users\\\\User\\\\source\\\\repos\\\\Tools\\\\skill-gate\\\\skill_gate.py'\nif not os.path.isfile(p):\n    sys.exit(0)\nsys.path.insert(0, os.path.dirname(p))\nsys.argv = [p] + sys.argv[1:]\ntry:\n    runpy.run_path(p, run_name='__main__')\nexcept SystemExit:\n    raise\nexcept BaseException:\n    traceback.print_exc()\n    sys.exit(0)\n",
-              "post",
-              "--level",
-              "project"
-            ],
+            "command": "\"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python311\\python.exe\" -I -c \"import base64;exec(base64.b64decode('aW1wb3J0IG9zLCBzeXMsIHJ1bnB5LCB0cmFjZWJhY2sKcCA9ICdDOlxcVXNlcnNcXFVzZXJcXHNvdXJjZVxccmVwb3NcXFRvb2xzXFxza2lsbC1nYXRlXFxza2lsbF9nYXRlLnB5JwppZiBub3Qgb3MucGF0aC5pc2ZpbGUocCk6CiAgICBzeXMuZXhpdCgwKQpzeXMucGF0aC5pbnNlcnQoMCwgb3MucGF0aC5kaXJuYW1lKHApKQpzeXMuYXJndiA9IFtwXSArIHN5cy5hcmd2WzE6XQp0cnk6CiAgICBydW5weS5ydW5fcGF0aChwLCBydW5fbmFtZT0nX19tYWluX18nKQpleGNlcHQgU3lzdGVtRXhpdDoKICAgIHJhaXNlCmV4Y2VwdCBCYXNlRXhjZXB0aW9uOgogICAgdHJhY2ViYWNrLnByaW50X2V4YygpCiAgICBzeXMuZXhpdCgwKQo=').decode('utf-8'))\" post --level project",
             "timeout": 15
           }
         ]
@@ -47,15 +31,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
-            "args": [
-              "-I",
-              "-c",
-              "import os, sys, runpy, traceback\np = 'C:\\\\Users\\\\User\\\\source\\\\repos\\\\Tools\\\\skill-gate\\\\skill_gate.py'\nif not os.path.isfile(p):\n    sys.exit(0)\nsys.path.insert(0, os.path.dirname(p))\nsys.argv = [p] + sys.argv[1:]\ntry:\n    runpy.run_path(p, run_name='__main__')\nexcept SystemExit:\n    raise\nexcept BaseException:\n    traceback.print_exc()\n    sys.exit(0)\n",
-              "stop",
-              "--level",
-              "project"
-            ],
+            "command": "\"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python311\\python.exe\" -I -c \"import base64;exec(base64.b64decode('aW1wb3J0IG9zLCBzeXMsIHJ1bnB5LCB0cmFjZWJhY2sKcCA9ICdDOlxcVXNlcnNcXFVzZXJcXHNvdXJjZVxccmVwb3NcXFRvb2xzXFxza2lsbC1nYXRlXFxza2lsbF9nYXRlLnB5JwppZiBub3Qgb3MucGF0aC5pc2ZpbGUocCk6CiAgICBzeXMuZXhpdCgwKQpzeXMucGF0aC5pbnNlcnQoMCwgb3MucGF0aC5kaXJuYW1lKHApKQpzeXMuYXJndiA9IFtwXSArIHN5cy5hcmd2WzE6XQp0cnk6CiAgICBydW5weS5ydW5fcGF0aChwLCBydW5fbmFtZT0nX19tYWluX18nKQpleGNlcHQgU3lzdGVtRXhpdDoKICAgIHJhaXNlCmV4Y2VwdCBCYXNlRXhjZXB0aW9uOgogICAgdHJhY2ViYWNrLnByaW50X2V4YygpCiAgICBzeXMuZXhpdCgwKQo=').decode('utf-8'))\" stop --level project",
             "timeout": 15,
             "statusMessage": "G38 skill gate (project, turn end)"
           }
