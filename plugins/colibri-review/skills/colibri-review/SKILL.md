@@ -1,6 +1,7 @@
 ---
 name: colibri-review
-description: MANDATORY protocol (Nexusmill hard rule G37) for ALL code review and debugging. Use whenever asked to review code, audit a file, hunt bugs, check quality, propose features for a module, debug a failure, investigate an error, or fix a reported defect — in any repo, any language. Descended from the Colibri review console; runs in-session, one file at a time, context-aware. Never review or debug ad hoc: load this skill first and follow it to the letter.
+description: "MANDATORY protocol (Nexusmill hard rule G37) for ALL code review and debugging. Use whenever asked to review code, audit a file, hunt bugs, check quality, propose features for a module, debug a failure, investigate an error, or fix a reported defect — in any repo, any language. Descended from the Colibri review console; runs in-session, one file at a time, context-aware. Never review or debug ad hoc: load this skill first and follow it to the letter."
+
 ---
 
 # Colibri Review — the in-session code review & debug protocol
