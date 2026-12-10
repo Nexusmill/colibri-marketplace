@@ -1,0 +1,51 @@
+{
+ "type": "CLEAR",
+ "commit": "628c03ce70db258220ba7dde35e1c5c6c7b8900d",
+ "caller": "unknown",
+ "ladder": "ladder=cheap-pair sha=428f0c1c1209",
+ "when": "20261210-050413",
+ "files": {
+  ".githooks/.gitattributes": {
+   "sha": "669210aede60a56a70b528e7a8a701409122ba48cc77877e04d905006e4d1546",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "WARN",
+   "when": "20261210-050408",
+   "artifact": ".adversary\\reviews\\gate_20261210-050408.md"
+  },
+  ".githooks/adversary_audit.py": {
+   "sha": "6f3bc180ca9ec6294763037dd19fdc46c95e665e05641d61d731eacfbd6fdbad",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "WARN",
+   "when": "20261210-050408",
+   "artifact": ".adversary\\reviews\\gate_20261210-050408.md"
+  },
+  ".githooks/note_signing.py": {
+   "sha": "de623f856a1f4d0db733ea5e0356ece3b9a94b637c54bc4343105aa54bd06eb0",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "WARN",
+   "when": "20261210-050408",
+   "artifact": ".adversary\\reviews\\gate_20261210-050408.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261210-050408.md": "model: @preset/gate-haiku-55 | provider: anthropic-messages | usage: {'prompt_tokens': 23810, 'completion_tokens': 4044, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=cheap-pair sha=428f0c1c1209 | files: ['.githooks/.gitattributes', '.githooks/adversary_audit.py', '.githooks/note_signing.py'] | prompt: gate/adversary-review/haiku-55@3 (langfuse) | caller: unknown\r\n\r\nPREAMBLE: I reviewed three staged files. In `.githooks/.gitattributes`, I checked the single added line `note_signing.py text eol=lf` against the existing pins. It is well-formed and adds no conflicting rule. In `.githooks/adversary_audit.py`, I checked the `_changed_code` C/R unification, the `CODE_EXTS` additions, the new `_note_mac`, `_first_keyed_ancestor`, and `_first_chain_bound_ancestor` caches and walks, `_verify_chain_mac` (artifact integrity, the ed25519 branch, the legacy HMAC branch, and the fail-closed and strict-mode paths), `_audit_commit` type guards, and the `main()` baseline read from HEAD's tree with its ROOT fallback. I found no crash path, inverted condition, or broken caller in the visible bytes. The `_changed_code` loop advances the token index correctly for A/M/T (2 tokens), R/C (3 tokens), and D (2 tokens). In `.githooks/note_signing.py`, I checked `canonical_body` against `sign` and `verify`, `load_trust_anchor_data`, and the `_cli` keygen (O_EXCL, 0600) and pin-key paths. Two residual risks remain, both LOW because the change makes them reachable only through deliberate transition-mode or history conditions.\r\n\r\nLOW: `.githooks/adversary_audit.py` line ~ `if isinstance(c_field, str) and c_field and c_field != rev:` in `_verify_chain_mac`. The position check on the signed `commit` field runs only when that field is present. A legitimately signed note from the pre-binding generation that carries no `commit` field passes this check for any audited commit, so a replay onto another commit is accepted. The replay still has to match the blob SHAs in `files`, so the exposure is limited to identical code. Impact: the position binding is weaker for pre-binding notes than the rebuttal's wording implies.\r\n\r\nLOW: `.githooks/adversary_audit.py` in `_verify_chain_mac`, the transition branch `pass   # cryptography/note_signing absent -> legacy HMAC (fail-open)`. When `cryptography` is missing and strict mode is off, a signed note that carries no `mac` reaches `if key is None: return None` and is accepted with its signature never verified. This is the documented transition posture, and strict mode refuses it, so it is informational rather than a defect introduced by a code path error.\r\n\r\nVERDICT: WARN"
+ },
+ "adjudication": {
+  "denial": "reviews/gate_20261209-113817.md",
+  "outcomes": {
+   "fixed": 2
+  },
+  "detail": ".adversary/adjudications.json"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261210-050408.md": {
+   "embedded": "cbf86d3b9783c578d41d1e8afb006c3c7fd7685ecf6afbbe46606d96c80c12c4",
+   "disk": "cbf86d3b9783c578d41d1e8afb006c3c7fd7685ecf6afbbe46606d96c80c12c4"
+  }
+ },
+ "mac_key_created": "2026-10-09T17:45:11",
+ "sig_alg": "ed25519",
+ "sig_key_id": "e1d861e41bcdcfec",
+ "sig": "ESKpnz7FhpJllcGBt38McaqfXPDxqK7O65cn7w727m/67QyRNNm11zJKhYG9NyKS1y+iuCTeqJPstx9RI4vrAw==",
+ "mac": "3cbeb3fa67231807775b3488ebe5f9c5e7cf807dceea7de3aae37d8112cf9fae"
+}
