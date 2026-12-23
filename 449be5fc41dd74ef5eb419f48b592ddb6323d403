@@ -1,0 +1,36 @@
+{
+ "type": "OVERRIDE",
+ "commit": "449be5fc41dd74ef5eb419f48b592ddb6323d403",
+ "when": "20261222-233541",
+ "reason": "Owner ruling 2026-12-22: release the colibri-marketplace 0.3.9 merge commit (main 7785a73 into landing ebb5f23) blocked by the gate substance floor. Two substantively-CLEAR reviews were rejected for length (2,223 and 1,705 chars vs the 2,712 floor from the hardcoded //50 divisor); the merge cannot shrink without violating the owner-ordered SKILL.md byte-sync. One-shot OVERRIDE for this merge commit only.",
+ "files": {
+  ".zcode/config.json": {
+   "sha": "01b4834436724b4e82e5c48f98aa1b2b84207fc8671c243a8f481b18c204b0bc"
+  },
+  "tests/test_zcode_twin.py": {
+   "sha": "a6f2530b2ee2622924806c3ce8adef422646e59ce7856b5c8fbee4b5b6a4721b"
+  },
+  "tools/zcode_jcm_guard.ps1": {
+   "sha": "4ce6879b7c70a2cc42be699da84a8b90d9b2fec801e580583d7605c1dc60a5e5"
+  },
+  "tools/zcode_jcm_mark.ps1": {
+   "sha": "8f9d06d10f1a3cd33394f820e2605156981905342951503ede9940f6b477fa5c"
+  },
+  "zcode/zcode_jcm_guard.ps1": {
+   "sha": "7cf6cb3e206f1e48f397ce00a275d6f821ecc6bd086cdd64cd1820e9933aea67"
+  }
+ },
+ "adjudication": {
+  "denial": "reviews/gate_20261222-090055.md",
+  "outcomes": {
+   "overridden": 2
+  },
+  "detail": ".adversary/adjudications.json"
+ },
+ "mac_key_created": "2026-12-22T23:35:43",
+ "chain_prior": "GENESIS",
+ "sig_alg": "ed25519",
+ "sig_key_id": "e1d861e41bcdcfec",
+ "sig": "WQeCqsuOK5WrJRLkNNtHyTHca64trr1FocE0S/1SD+tkh74TEuDEbknm9d2iDrRz1+AbN63DYLEpdIAtFPgqDw==",
+ "mac": "7887703da01cdc5a2cc8557c0ac9b7fcc351603ba3352d04692c16dbb0c144a0"
+}
