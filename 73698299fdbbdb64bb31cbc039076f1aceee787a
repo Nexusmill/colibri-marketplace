@@ -1,0 +1,31 @@
+{
+ "type": "CLEAR",
+ "commit": "73698299fdbbdb64bb31cbc039076f1aceee787a",
+ "caller": "unknown",
+ "ladder": "ladder=cheap-pair sha=428f0c1c1209",
+ "when": "20261223-144656",
+ "files": {
+  ".github/workflows/adversary-audit.yml": {
+   "sha": "d0314e2c9d9892cbafe2662d295d70180b025205144abc18fc824162b8d45061",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "WARN",
+   "when": "20261223-144653",
+   "artifact": ".adversary\\reviews\\gate_20261223-144653.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261223-144653.md": "model: @preset/gate-haiku-55 | provider: anthropic-messages | usage: {'prompt_tokens': 2975, 'completion_tokens': 1599, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=cheap-pair sha=428f0c1c1209 | files: ['.github/workflows/adversary-audit.yml'] | prompt: gate/adversary-review/haiku-55@3 (langfuse) | caller: unknown\r\n\r\nThe only staged file is `.github/workflows/adversary-audit.yml`. The diff adds a `branches-ignore: - \"dependabot/**\"` filter under `on: push:`. I checked the YAML nesting: `branches-ignore` sits under `push`, the list item is indented correctly, and the rest of the workflow (`jobs`, `audit`, the checkout with `fetch-depth: 0`, the notes fetch, and the audit step) is unchanged and still parses. I looked for a bypass in the new filter. Pushes to `dependabot/**` branches no longer run the audit, but the workflow still runs on pushes to other branches, including the default branch after merge. Whether an unnoted dependabot commit gets caught there depends on `adversary_audit.py` walking the full history since baseline, and that script is not in the provided bytes, so I do not treat it as a bypass. The main risk is a documented contract break. The comment above `on:` says push runs \"report the check on the real head sha, which is what required status checks match.\" Dependabot PR head commits live on `dependabot/**` branches, so with this filter they will get no `adversary-audit` check at all. If branch protection requires that check, those PRs can never merge. The branch protection config is not visible here, so I rate this LOW. The new exclusion is also not documented in the comment block, which is a minor doc gap. No other defects found.\r\n\r\nLOW: `.github/workflows/adversary-audit.yml` at `branches-ignore:` / `- \"dependabot/**\"`. The quoted line `    branches-ignore:` is added under `on: push:`, and the comment block states \"Push runs report the check on the real head sha, which is what required status checks match.\" Trigger: a Dependabot PR whose head sits on a `dependabot/**` branch, in a repo where branch protection requires the `adversary-audit` check. Impact: no check is reported on that head sha, so the PR stays blocked. This depends on branch protection settings that are outside the provided bytes, so the impact is conditional and rated LOW. The exclusion also lacks a comment explaining it, which the file's own convention would expect.\r\n\r\nVERDICT: WARN"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261223-144653.md": {
+   "embedded": "7bac6e4deb592eef33a6ed61cb16bcbf39362973b8b9d8ce9a8dfbba4fb0b5a7",
+   "disk": "7bac6e4deb592eef33a6ed61cb16bcbf39362973b8b9d8ce9a8dfbba4fb0b5a7"
+  }
+ },
+ "mac_key_created": "2026-12-23T14:46:56",
+ "chain_prior": "744dcc4f0fa9045dac05fd7f6164ebbd1801eb29757fc3134e82240db83a1717",
+ "sig_alg": "ed25519",
+ "sig_key_id": "e1d861e41bcdcfec",
+ "sig": "hUE+L/2xJeTOJUb9GFpppNnIp9KmRtsgw3Jl0Lq+yV26GFsY13a89Nf3gbcKJyTMyGoRvQKQCZaCyj9o/+w6BA==",
+ "mac": "805c74caf098eeb47d49465796447ec53a97c3c50a030552fb6d656a96f2e1a0"
+}
