@@ -10,10 +10,13 @@ name: adversary-audit
 # (refs/pull/N/merge), which is created server-side and can never carry a note - the
 # auditor would flag every PR as a violation. Push runs report the check on the real
 # head sha, which is what required status checks match.
+# Dependabot branch pushes cannot carry adversary notes; skip only when the
+# authenticated actor is Dependabot (an actor check, not a branch-name exemption).
 on:
   push:
 jobs:
   audit:
+    if: github.actor != 'dependabot[bot]'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
