@@ -30,6 +30,7 @@ REPO = Path(__file__).resolve().parent.parent
 Z = REPO / "zcode"
 GROUNDING = Z / "zcode_grounding.ps1"
 GUARD = Z / "zcode_jcm_guard.ps1"
+TOOLS_GUARD = REPO / "tools" / "zcode_jcm_guard.ps1"
 MARK = Z / "zcode_jcm_mark.ps1"
 REPO_GUARDS = Z / "zcode_repo_guards.ps1"
 STOP = Z / "zcode_stop_gate.mjs"
@@ -191,6 +192,40 @@ class JcmGuardTests(unittest.TestCase):
         r = self._guard(_payload("Bash", command="rg foo zcode/"))
         self.assertIsNone(_deny_json(r.stdout))
 
+    def test_inline_regexp_repo_target_denied(self):
+        # gate finding 1 (MEDIUM): rg --regexp=VALUE <repo-path> must be denied -
+        # the inline flag supplies the pattern, the repo path is the target
+        repo_path = str(REPO / "tools")
+        r = self._guard(_payload("Bash", command="rg --regexp=TODO %s README.md" % repo_path))
+        self.assertIsNotNone(_deny_json(r.stdout),
+            "inline --regexp=VALUE with repo target must be denied (gate finding 1)")
+
+    def test_inline_e_repo_target_denied(self):
+        # gate finding 1 (MEDIUM): rg -eVALUE <repo-path> must be denied
+        repo_path = str(REPO / "tools")
+        r = self._guard(_payload("Bash", command="rg -eTODO %s docs/" % repo_path))
+        self.assertIsNotNone(_deny_json(r.stdout),
+            "inline -eVALUE with repo target must be denied (gate finding 1)")
+
+    def test_inline_regexp_outside_target_allowed(self):
+        # gate finding 1 mirror: rg --regexp=VALUE E:\corpus must be exempt
+        r = self._guard(_payload("Bash", command="rg --regexp=TODO E:\\corpus"))
+        self.assertIsNone(_deny_json(r.stdout),
+            "inline --regexp=VALUE with outside target must be allowed (gate finding 1 mirror)")
+
+    def test_ls_r_treated_as_recursive(self):
+        # gate finding (MEDIUM): PowerShell binds a lone -r to -Recurse, so ls -r is a
+        # recursive repo enumeration and must be gated fail-closed (canonical guard gates -r)
+        r = self._guard(_payload("Bash", command="ls -r"))
+        self.assertIsNotNone(_deny_json(r.stdout),
+            "ls -r must be denied as recursive search (PowerShell -r binds to -Recurse)")
+
+    def test_ls_rt_reverse_sort_cluster_not_gated(self):
+        # reverse-sort clusters (-rt/-rh) have no word boundary after -r, so they stay ungated
+        r = self._guard(_payload("Bash", command="ls -rt"))
+        self.assertIsNone(_deny_json(r.stdout),
+            "ls -rt (reverse-sort cluster) must not be denied as recursive search")
+
     def test_outside_repo_source_read_allowed(self):
         r = self._guard(_payload("Read", file_path="C:/Users/User/source/repos/Blink/tools/x.py"))
         self.assertIsNone(_deny_json(r.stdout))
@@ -255,6 +290,63 @@ class JcmGuardTests(unittest.TestCase):
         finally:
             if os.path.exists(ovd):
                 os.remove(ovd)
+
+
+@unittest.skipUnless(sys.platform == "win32", "hooks are Windows scripts")
+class ToolsJcmGuardTests(unittest.TestCase):
+    """The tools/ guard copy (the hook-targeted copy after the merge) must carry
+    the same fixes as the zcode/ copy. Same four gate-finding regressions."""
+    SID = "twin-mguard-tools-1"
+    OVERRIDE = os.path.join(tempfile.gettempdir(), "zskill-gate", "OVERRIDE")
+
+    def _guard(self, payload, env_extra=None):
+        return _ps(TOOLS_GUARD, payload, sid=self.SID, env_extra=env_extra)
+
+    def _stash_live_escape(self, override_path):
+        stash = override_path + ".twin-test-stash"
+        if os.path.exists(override_path):
+            os.replace(override_path, stash)
+        return stash
+
+    def _restore_escape(self, override_path, stash):
+        if stash and os.path.exists(stash):
+            os.replace(stash, override_path)
+
+    def setUp(self):
+        marker = os.path.join(tempfile.gettempdir(), "jcmz_used_%s.flag" % self.SID)
+        if os.path.exists(marker):
+            os.remove(marker)
+        self._my_stash = self._stash_live_escape(self.OVERRIDE)
+
+    def tearDown(self):
+        self._restore_escape(self.OVERRIDE, getattr(self, "_my_stash", None))
+
+    def test_inline_regexp_repo_target_denied(self):
+        repo_path = str(REPO / "tools")
+        r = self._guard(_payload("Bash", command="rg --regexp=TODO %s README.md" % repo_path))
+        self.assertIsNotNone(_deny_json(r.stdout),
+            "tools copy: inline --regexp=VALUE with repo target must be denied (gate finding 1)")
+
+    def test_inline_e_repo_target_denied(self):
+        repo_path = str(REPO / "tools")
+        r = self._guard(_payload("Bash", command="rg -eTODO %s docs/" % repo_path))
+        self.assertIsNotNone(_deny_json(r.stdout),
+            "tools copy: inline -eVALUE with repo target must be denied (gate finding 1)")
+
+    def test_inline_regexp_outside_target_allowed(self):
+        r = self._guard(_payload("Bash", command="rg --regexp=TODO E:\\corpus"))
+        self.assertIsNone(_deny_json(r.stdout),
+            "tools copy: inline --regexp=VALUE with outside target must be allowed (gate finding 1 mirror)")
+
+    def test_ls_r_treated_as_recursive(self):
+        r = self._guard(_payload("Bash", command="ls -r"))
+        self.assertIsNotNone(_deny_json(r.stdout),
+            "tools copy: ls -r must be denied as recursive search (PowerShell -r binds to -Recurse)")
+
+    def test_ls_rt_reverse_sort_cluster_not_gated(self):
+        r = self._guard(_payload("Bash", command="ls -rt"))
+        self.assertIsNone(_deny_json(r.stdout),
+            "tools copy: ls -rt (reverse-sort cluster) must not be denied as recursive search")
 
 
 @unittest.skipUnless(sys.platform == "win32", "hooks are Windows scripts")

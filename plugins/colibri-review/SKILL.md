@@ -61,8 +61,8 @@ single-file reviewer can never have — repo context, manifests, and a verificat
   plan can LOCK (feature mode is EXEMPT — features are infinite, owner
   2026-09-14; it hunts forever and never locks). When THREE DIFFERENT model
   types — distinct model families (the in-session model [the standing reviewer],
-  deepseek-v4.1-flash [gate tier 1 AND tier 2 at effort high, optional external;
-  ladder order 2026-10-12], qwen3.8-omni-flash [gate tier-2 fallback, optional
+  deepseek-v4.1-flash-1017 [gate tier 1 AND tier 2 at effort high, optional external;
+  ladder order 2026-10-20 snapshot repin], qwen3.8-omni-flash [gate tier-2 fallback, optional
   external] are the three houses — hy4/kimi are retired; two versions of one
   family count as ONE
   type) — have each run an additional context-loaded pass at the SAME sha
@@ -281,14 +281,23 @@ External passes are OPTIONAL second opinions, never automatic and never
 required to close a run (the standing M2/M3 ladder of 2026-09-19 is retired by
 this order). When the owner asks for one — or a run's findings make one worth
 PROPOSING (say so and disclose the batch cost, G19, before the first call) —
-the pass runs on the GATE'S pinned ladder, exactly as etched in G37 (LADDER
-ORDER 2026-10-12): tier 1 `deepseek/deepseek-v4.1-flash@baidu/fp8` →
-`deepseek/deepseek-v4.1-flash@deepinfra/fp8` at default effort; tier 2 the SAME
-flash base AT REASONING EFFORT HIGH → `qwen/qwen3.8-omni-flash` fallback when a
+the pass runs on the GATE'S LIVE LADDER, resolved at dispatch time (G37 as
+amended 2026-11-03, G47 — no hardcoded pins here anymore): read it with
+
+    python C:\Users\User\source\repos\Tools\adversary-gate\adversary_gate.py ladder show --json
+
+and use the returned `rungs.tier1` / `rungs.tier2` (entry grammar
+`model@provider/quant`; tier 2 carries the escalation effort). When the
+resolver is unavailable, fall back to the compiled defaults it would print:
+tier 1 `deepseek/deepseek-v4.1-flash-1017@deepinfra/fp8` →
+`deepseek/deepseek-v4.1-flash-1017@inference-net/fp8` at default effort; tier 2 the
+SAME flash snapshot AT REASONING EFFORT HIGH → `qwen/qwen3.8-omni-flash` fallback when a
 HIGH/CRITICAL deserves a stronger second look — prior review(s) loaded as
 context, hunting NEW findings only; hy4-preview and kimi-k2.7-code are RETIRED
 from the ladder (owner cost ruling 2026-10-12); a pass
-that surfaces nothing records `new: 0` honestly.
+that surfaces nothing records `new: 0` honestly. The owner flips ladder
+profiles at will (`ladder use <name>`) — never assume the 2026-10-20 pins are
+live; always resolve.
 
 Deliberate NON-unification is the point of this order: the LOCAL agent reviews
 code; the GATE is ALWAYS EXTERNAL (its paid pinned ladder clears commits; the

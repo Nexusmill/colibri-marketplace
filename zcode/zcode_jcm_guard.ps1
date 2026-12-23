@@ -83,8 +83,8 @@ try {
         $valueFlags = @('-e', '--regexp', '-g', '--glob', '--include', '--exclude', '-name', '-path')
         $isSearch = $false
         $sawTarget = $false; $allNonCode = $true; $allOutside = $true
-        # segments keep ORIGINAL CASE: the recursive-flag test is case-sensitive (-R recurse
-        # vs -r reverse) and the blob was lowercased
+        # segments keep ORIGINAL CASE: the recursive-flag test is case-sensitive (-R clusters
+        # vs a bare -r) and the blob was lowercased
         foreach ($seg in ($cmd -split '[|;&\r\n]+')) {
             # @() forces an array: a pipeline assignment collapses a one-token result to a
             # scalar String, [0] then yields a Char and .Trim throws into the fail-open catch
@@ -101,9 +101,9 @@ try {
             $verb = $bn.ToLower()
             if (-not $verb -or $verbs -notcontains $verb) { continue }
             if ($verb -in @('ls', 'dir', 'gci', 'get-childitem')) {
-                # genuinely recursive flags only: -R clusters (-Ra), lone -r/-Recurse/-Depth
-                # (case-insensitive - PowerShell binding), --recursive, /s /S - reverse-sort
-                # clusters like -rt/-rh must not gate
+                # genuinely recursive flags: -R clusters (-Ra), -Recurse/-Depth (case-
+                # insensitive - PowerShell binding), --recursive, /s /S, and a bare -r
+                # (fail-closed: PowerShell binds -r to -Recurse); -rt/-rh stay ungated
                 if ($seg -cmatch '\s(--recursive\b|(?i:-[a-z0-9]*ecurse)\b|-R[a-zA-Z]*\b|-r\b|(?i:-depth)\b|/[sS]\b)') { $isSearch = $true }
             } else { $isSearch = $true }
 
@@ -112,17 +112,30 @@ try {
             # a value, not a target - so "rg -e junk/ -e allocate" has NO targets and stays
             # gated as a cwd search
             $patternTaken = $false
+            $flagPattern = $false   # -e/--regexp already supplied the pattern (gate finding 1)
             $expectValue = $false
             foreach ($tk in ($segTokens | Select-Object -Skip 1)) {
                 $tl = $tk.Trim('"', "'").ToLower()
                 if ($expectValue) { $expectValue = $false; continue }
                 if ($tl -match '^-' -or $tl -match '^/[a-z]{1,2}$') {
+                    # inline value forms: --regexp=VALUE, -eVALUE (gate finding 1 MEDIUM -
+                    # the value is attached to the flag; the exact-token check below misses
+                    # it and swallows the next operand as the positional pattern)
+                    if (($tl -match '^--regexp=') -or ($tl -match '^-e.+')) {
+                        if ($patternVerbs -contains $verb) { $flagPattern = $true }
+                        continue
+                    }
                     # -name/-path are find's pattern flags but gci PARAMETERS - the value rule
                     # is scoped to find alone so "gci -Path docs/ -Recurse" keeps its target
-                    if (($valueFlags -contains $tl) -and ($verb -eq 'find' -or $tl -notin @('-name', '-path'))) { $expectValue = $true }
+                    if (($valueFlags -contains $tl) -and ($verb -eq 'find' -or $tl -notin @('-name', '-path'))) {
+                        $expectValue = $true
+                        if ($tl -in @('-e', '--regexp') -and ($patternVerbs -contains $verb)) { $flagPattern = $true }
+                    }
                     continue
                 }
-                if ((-not $patternTaken) -and ($patternVerbs -contains $verb)) { $patternTaken = $true; continue }
+                if ((-not $patternTaken) -and ($patternVerbs -contains $verb)) {
+                    if (-not $flagPattern) { $patternTaken = $true; continue }
+                }
                 $t = $tk.Trim('"', "'")
                 $isPath = ($t -match '[\\/]') -or ($t -match '\.(md|txt|rst|py|js|ts|tsx|jsx|cs|c|cpp|h|hpp|rs|go|rb|java|ps1|mjs)$')
                 if (-not $isPath) { continue }
