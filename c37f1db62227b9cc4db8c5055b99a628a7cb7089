@@ -1,0 +1,31 @@
+{
+ "type": "CLEAR",
+ "commit": "c37f1db62227b9cc4db8c5055b99a628a7cb7089",
+ "caller": "unknown",
+ "ladder": "ladder=cheap-pair sha=428f0c1c1209",
+ "when": "20261223-132447",
+ "files": {
+  ".githooks/adversary_baseline": {
+   "sha": "265d9ac60417fc52f577d95426c81678c80e0ef11b52246b647fefc390b4f63f",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "CLEAR",
+   "when": "20261223-132444",
+   "artifact": ".adversary\\reviews\\gate_20261223-132444.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261223-132444.md": "model: @preset/gate-haiku-55 | provider: anthropic-messages | usage: {'prompt_tokens': 2227, 'completion_tokens': 518, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=cheap-pair sha=428f0c1c1209 | files: ['.githooks/adversary_baseline'] | prompt: gate/adversary-review/haiku-55@3 (langfuse) | caller: unknown\r\n\r\nI reviewed the single staged file, `.githooks/adversary_baseline`. The diff replaces one line: the old value `1cbbb2f956d1810c0ef6b26e6cbacd93e7cbe2f7` becomes `73e901bbb3a1bbf04c2bf23b9585f50f0005046c`. The scoped window shows the new content as one 40-character lowercase hex string, and the reported size of 41 bytes is consistent with that string plus a trailing newline, so the file is well formed. The file contains no code, no paths, no credentials, and no instructions, so there is no injection, secret exposure, or control-flow surface to check. I looked for a malformed or truncated hash, a second entry, and a changed format, and found none. I could not see what commit the baseline hash resolves to or which hook reads it, and the window does not include those callers. Under the verification rules, that limit does not support a finding, so I report nothing for it.\r\n\r\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261223-132444.md": {
+   "embedded": "574d57c6e5c77e487855ae71edad90cfe690c3b1f32394fc36ec2e752d660b13",
+   "disk": "574d57c6e5c77e487855ae71edad90cfe690c3b1f32394fc36ec2e752d660b13"
+  }
+ },
+ "mac_key_created": "2026-12-23T09:34:09",
+ "chain_prior": "f4daa472e2006b96227d118bf95679a61827211938f553a0787113e7160ba4eb",
+ "sig_alg": "ed25519",
+ "sig_key_id": "e1d861e41bcdcfec",
+ "sig": "KiCXP3SrZo7UKJZ57+k24eQ1d/bszV6IMubZ9TlxOSZc/YlSwKbVfPP21CgrMMnFpaavb0jIsh6gO3gcT6XMBA==",
+ "mac": "744dcc4f0fa9045dac05fd7f6164ebbd1801eb29757fc3134e82240db83a1717"
+}
