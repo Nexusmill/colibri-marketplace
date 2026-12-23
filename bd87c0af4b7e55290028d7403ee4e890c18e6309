@@ -1,0 +1,31 @@
+{
+ "type": "CLEAR",
+ "commit": "bd87c0af4b7e55290028d7403ee4e890c18e6309",
+ "caller": "unknown",
+ "ladder": "ladder=cheap-pair sha=428f0c1c1209",
+ "when": "20261223-144856",
+ "files": {
+  ".github/workflows/adversary-audit.yml": {
+   "sha": "c82a2124e3741eadf902034acc3a031637177f249862289a3aeaedb8cf44427c",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "CLEAR",
+   "when": "20261223-144812",
+   "artifact": ".adversary\\reviews\\gate_20261223-144812.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261223-144812.md": "model: @preset/gate-haiku-55 | provider: anthropic-messages | usage: {'prompt_tokens': 3251, 'completion_tokens': 1273, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=cheap-pair sha=428f0c1c1209 | files: ['.github/workflows/adversary-audit.yml'] | prompt: gate/adversary-review/haiku-55@3 (langfuse) | caller: unknown\r\n\r\nI reviewed the only staged file, `.github/workflows/adversary-audit.yml`. The change removes the `branches-ignore: \"dependabot/**\"` filter from the `push` trigger and adds `if: github.actor != 'dependabot[bot]'` at job level, plus a comment explaining the actor-based skip. I checked the YAML validity of the new `if:` line, since its plain scalar contains brackets and quotes, and found it parses as a plain string in block context. I checked the expression semantics: `github.actor` is the account that triggered the event, and Dependabot-originated pushes run as `dependabot[bot]`, so those are skipped as the comment states. I checked whether a skipped job creates a regression for required checks. A job skipped by `if:` reports as skipped, which GitHub treats as passing for required status checks, so Dependabot branches are not blocked. I checked the behavioural shift for dependabot/** branches pushed by humans: they are now audited and will fail without a note, which is the intended tightening that the new comment describes, not a defect. The fetch step and audit step are unchanged and still reference `refs/notes/adversary` consistently with the header comments. No injection surface or secret exposure is introduced, since the `if:` reads only a platform-set context value. I found no concrete input or sequence in which this change produces a wrong result, a false success, or a bypass of the audit for non-Dependabot actors.\r\n\r\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261223-144812.md": {
+   "embedded": "62ec56ef5140a756941d222e623b7cf4faf513f788d0c92a8b82018b6b16bc32",
+   "disk": "62ec56ef5140a756941d222e623b7cf4faf513f788d0c92a8b82018b6b16bc32"
+  }
+ },
+ "mac_key_created": "2026-12-23T14:46:56",
+ "chain_prior": "744dcc4f0fa9045dac05fd7f6164ebbd1801eb29757fc3134e82240db83a1717",
+ "sig_alg": "ed25519",
+ "sig_key_id": "e1d861e41bcdcfec",
+ "sig": "TkrTi6xCSWwEWRHmNIiv6xhQ2+D8DGYUMlN4+/r3NGZpE4DB64+HYOQ2i/KMzangVrCnDYwJSb09NVm6MzElDg==",
+ "mac": "ca3746326aa143bef1ca26beb0521299e3595a11a15e86d9965752c442470b99"
+}
