@@ -1,0 +1,31 @@
+{
+ "type": "CLEAR",
+ "commit": "73e901bbb3a1bbf04c2bf23b9585f50f0005046c",
+ "caller": "unknown",
+ "ladder": "ladder=cheap-pair sha=428f0c1c1209",
+ "when": "20261223-093409",
+ "files": {
+  ".githooks/adversary_baseline": {
+   "sha": "bd11e9487dd47a907cd7b38e1f136079e3bcd363e31711aaceb232c2d0e095c5",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "CLEAR",
+   "when": "20261223-093406",
+   "artifact": ".adversary\\reviews\\gate_20261223-093406.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261223-093406.md": "model: @preset/gate-haiku-55 | provider: anthropic-messages | usage: {'prompt_tokens': 2225, 'completion_tokens': 524, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=cheap-pair sha=428f0c1c1209 | files: ['.githooks/adversary_baseline'] | prompt: gate/adversary-review/haiku-55@3 (langfuse) | caller: unknown\r\n\r\nI reviewed one staged file: `.githooks/adversary_baseline`. The diff replaces a single line. The old value was `639fc61330e28ecada8551761158a845bff34140` and the new value is `1cbbb2f956d1810c0ef6b26e6cbacd93e7cbe2f7`. I checked that the new content is exactly one 40-character lowercase hexadecimal string with a trailing newline, the same shape as the value it replaces, so the file remains a well-formed commit reference. I checked that the diff touches only that single line and no other staged file, so there are no paired changes to reconcile. I also checked for embedded instructions, prompt-like text, or secrets in the file, and found none. The window does not show whether `1cbbb2f...` names a real commit or whether the hook that reads this baseline expects a different reference format, so I cannot ground any defect in the visible bytes and do not report one. No finding is supported by the provided content.\r\n\r\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261223-093406.md": {
+   "embedded": "205e3fe06e19836d2a972a047c0817d68527b90831da0c69ff83d8ff7f281b43",
+   "disk": "205e3fe06e19836d2a972a047c0817d68527b90831da0c69ff83d8ff7f281b43"
+  }
+ },
+ "mac_key_created": "2026-12-23T09:34:09",
+ "chain_prior": "a1e90532eb6f038f7dc638fc2628bbb1542cde36db9b0c6016e8817038ecf45e",
+ "sig_alg": "ed25519",
+ "sig_key_id": "e1d861e41bcdcfec",
+ "sig": "4RRVRm0xCweX2sMXyXmiaKcaEejnzoQGVpMEP3GQ0iLe4bXWLD7iLM1k2EVVU/vTkBcaUw2GpNGoqlX9FUxPCQ==",
+ "mac": "f4daa472e2006b96227d118bf95679a61827211938f553a0787113e7160ba4eb"
+}
