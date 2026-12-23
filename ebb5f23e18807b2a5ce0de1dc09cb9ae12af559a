@@ -1,0 +1,27 @@
+{
+ "type": "OVERRIDE",
+ "commit": "ebb5f23e18807b2a5ce0de1dc09cb9ae12af559a",
+ "when": "20261210-124308",
+ "reason": "owner 2026-12-10: pin the machine trust anchor (key e1d861e41bcdcfec) - the reviewer demanded in-diff proof of owner approval, which a commit cannot contain",
+ "files": {
+  ".gate-trust/keys.json": {
+   "sha": "6087f83655467b799718fe8c8d1e1100111cd5bcdb78b86300c1103978e17e75"
+  },
+  ".githooks/adversary_audit.py": {
+   "sha": "45d6dff23d7f5e0792b2703c62ff12fc3c37c7f4184f7bd5a3463ad31a500144"
+  }
+ },
+ "adjudication": {
+  "denial": "reviews/gate_20261210-101238.md",
+  "outcomes": {
+   "overridden": 1
+  },
+  "detail": ".adversary/adjudications.json"
+ },
+ "mac_key_created": "2026-10-09T17:45:11",
+ "chain_prior": "3cbeb3fa67231807775b3488ebe5f9c5e7cf807dceea7de3aae37d8112cf9fae",
+ "sig_alg": "ed25519",
+ "sig_key_id": "e1d861e41bcdcfec",
+ "sig": "IEMuI7w8+TqFcGzTvIIO57Gp1ScjMTWftEbpDRs41jaLX0HfVoadln6q3XOODEGHqqLnQHgN3KdBdrrBxqgPDA==",
+ "mac": "a1e90532eb6f038f7dc638fc2628bbb1542cde36db9b0c6016e8817038ecf45e"
+}

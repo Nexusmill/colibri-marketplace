@@ -1,0 +1,27 @@
+{
+ "type": "CLEAR",
+ "commit": "9409c21c0c081e99079a042a664e5d3bb3534449",
+ "caller": "zcode",
+ "ladder": "ladder=owner-picks sha=db6c895b7aa8",
+ "when": "20261105-093252",
+ "files": {
+  ".claude/settings.json": {
+   "sha": "932b6fb54c94477fe413d292ac4d5c75f121ecafebb72fd153d6b684c70f7bd7",
+   "model": "@preset/gate-minimax-m3-1-flash",
+   "verdict": "CLEAR",
+   "when": "20261105-093249",
+   "artifact": ".adversary\\reviews\\gate_20261105-093249.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261105-093249.md": "model: @preset/gate-minimax-m3-1-flash | provider: anthropic-messages | usage: {'prompt_tokens': 0, 'completion_tokens': 0, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=owner-picks sha=db6c895b7aa8 | files: ['.claude/settings.json'] | prompt: gate/adversary-review@1 (langfuse) | caller: zcode\r\n\r\nNo findings. The new single-string `command` preserves the prior loader semantics: the base64 payload decodes to the same `skill_gate.py` bootstrap, and the trailing `pre|post|stop --level project` arguments become `sys.argv[1:]`, so the gate script receives the same arguments as in the previous `args` form. The quoted executable and `-c` payload are valid for shell execution, and the fail-open missing-script path is unchanged.\r\n\r\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261105-093249.md": {
+   "embedded": "cba48389688fd40bd81fefb58ee08858d7adf64596f687d35aca124fb615fb22",
+   "disk": "cba48389688fd40bd81fefb58ee08858d7adf64596f687d35aca124fb615fb22"
+  }
+ },
+ "mac_key_created": "2026-10-09T17:45:11",
+ "mac": "23eb68d173b9e6df450e254399b12c9b57423094c26032e26e020ab2cfdc65f0"
+}
